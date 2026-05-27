@@ -1,0 +1,56 @@
+# Altium Designer project files (binary — not version-controlled)
+*.PrjPcb
+*.SchDoc
+*.PcbDoc
+*.PcbLib
+*.SchLib
+*.IntLib
+*.LibPkg
+*.OutJob
+*.Drc
+*.ERC
+__Previews/
+History/
+Project Outputs*/
+*.GBL
+*.GBO
+*.GBP
+*.GBS
+*.GKO
+*.GTL
+*.GTO
+*.GTP
+*.GTS
+*.TXT
+*.XLN
+*.GML
+*.REP
+*.RUL
+
+# Simulation
+*.sdf
+*.vhd
+
+# Altium cache / temp
+*.tmp
+*.bak
+*.Bak
+*.~*
+*.lck
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+*.swp
+*~
+
+# Build artefacts from MCU firmware (if added later)
+build/
+*.elf
+*.hex
+*.bin
+*.map
