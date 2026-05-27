@@ -21,11 +21,12 @@ Project Outputs*/
 *.GTO
 *.GTP
 *.GTS
-*.TXT
 *.XLN
 *.GML
 *.REP
 *.RUL
+# Altium Gerber drill files only (not project .txt docs)
+Project Outputs*/*.TXT
 
 # Simulation
 *.sdf

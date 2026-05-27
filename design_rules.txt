@@ -1,0 +1,242 @@
+; =============================================================================
+; design_rules.txt — Altium Design Rule Values
+; Smart Camera Carrier Board · 50×50mm · 4-layer · Aisler / Eurocircuits
+; =============================================================================
+; Format: translate each entry into an Altium DRC rule via
+;   Design → Rules → New Rule → set values from this table.
+; All dimensions in mm unless noted. mil equivalents in parentheses.
+; =============================================================================
+
+
+; -----------------------------------------------------------------------------
+; 1. ELECTRICAL CLEARANCE
+; -----------------------------------------------------------------------------
+
+RULE  DefaultClearance
+  Scope:  All
+  Min:    0.15 mm  (6 mil)
+  Comment: IPC-A-600 Class 2 minimum for internal signals.
+
+RULE  PowerToPower
+  Scope:  Net Class POWER → Net Class POWER
+  Min:    0.20 mm  (8 mil)
+  Comment: Extra margin between different supply rails.
+
+RULE  USBDiffPairClearance
+  Scope:  Net Class USB_DIFF → All
+  Min:    0.25 mm  (10 mil)
+  Comment: Keep USB differential pair isolated. Routed on L1.
+
+RULE  ULPIBusClearance
+  Scope:  Net Class ULPI → All
+  Min:    0.20 mm  (8 mil)
+  Comment: ULPI bus @ 60 MHz — moderate isolation.
+
+RULE  SensorClearance
+  Scope:  Net Class DCMI → All
+  Min:    0.15 mm  (6 mil)
+  Comment: DCMI bus standard clearance; not high-speed.
+
+
+; -----------------------------------------------------------------------------
+; 2. TRACE WIDTH
+; -----------------------------------------------------------------------------
+
+RULE  DefaultTrace
+  Scope:  All
+  Min:    0.10 mm  (4 mil)
+  Pref:   0.15 mm  (6 mil)
+  Max:    3.00 mm  (118 mil)
+
+RULE  PowerTrace_3V3
+  Scope:  Net VCC_3V3
+  Min:    0.40 mm  (16 mil)
+  Pref:   0.50 mm  (20 mil)
+  Comment: Up to 400 mA. 0.5 mm / 0.5 oz copper → ~500 mA limit with 10 °C rise.
+
+RULE  PowerTrace_2V8
+  Scope:  Net VCC_2V8
+  Min:    0.25 mm  (10 mil)
+  Pref:   0.30 mm  (12 mil)
+  Comment: Up to 200 mA.
+
+RULE  PowerTrace_1V5
+  Scope:  Net VCC_1V5
+  Min:    0.20 mm  (8 mil)
+  Pref:   0.25 mm  (10 mil)
+  Comment: Up to 100 mA.
+
+RULE  PowerTrace_VBUS
+  Scope:  Net 5V_VBUS, Net 5V_FILT
+  Min:    0.50 mm  (20 mil)
+  Pref:   0.80 mm  (31 mil)
+  Comment: USB VBUS; up to 500 mA.
+
+RULE  LEDTrace
+  Scope:  Net LED1_PWM, Net LED2_PWM, Net LED3_PWM, Net LED4_PWM
+  Min:    0.15 mm  (6 mil)
+  Pref:   0.20 mm  (8 mil)
+  Comment: Gate drive only, < 1 mA. LED current path uses 5V_FILT trace.
+
+RULE  USBDiffPairTrace
+  Scope:  Net USB_DP, Net USB_DM
+  Width:  0.15 mm  (6 mil)
+  Comment: See differential pair impedance rule below. Width fixed at 0.15 mm.
+
+RULE  ULPITrace
+  Scope:  Net Class ULPI
+  Min:    0.12 mm  (5 mil)
+  Pref:   0.15 mm  (6 mil)
+
+
+; -----------------------------------------------------------------------------
+; 3. VIA STYLES
+; -----------------------------------------------------------------------------
+
+RULE  DefaultVia
+  Drill:    0.30 mm  (12 mil)
+  Pad dia:  0.55 mm  (22 mil)
+  Annular:  0.125 mm (5 mil) each side
+  Comment: Aisler minimum drill 0.3 mm. Meets IPC Class 2 annular ring.
+
+RULE  PowerVia
+  Scope:  Net Class POWER
+  Drill:    0.40 mm  (16 mil)
+  Pad dia:  0.70 mm  (28 mil)
+  Comment: Use multiple vias (≥ 2) for any power net crossing layers.
+
+RULE  ThermalVia_EP
+  Scope:  component U3 (USB3300 exposed pad)
+  Drill:    0.30 mm  (12 mil)
+  Pad dia:  0.55 mm  (22 mil)
+  Count:    9 (3×3 grid inside 3.7×3.7 mm EP)
+  Comment: Thermal management for USB3300 EP to L2 GND. Tent top, open bottom.
+
+RULE  NoVia_SensorArea
+  Scope:  Within 4 mm of OV5640 U1 centre
+  Vias:   PROHIBITED
+  Comment: No vias under or near sensor to prevent image artifacts / mechanical stress.
+
+
+; -----------------------------------------------------------------------------
+; 4. DIFFERENTIAL PAIRS
+; -----------------------------------------------------------------------------
+
+; USB D+/D- (L1 microstrip, targeting 90 Ω differential)
+; Stack: L1 trace on prepreg 0.21 mm above L2 GND, εr = 4.3, T = 0.018 mm (0.5 oz)
+; Tool: use Aisler impedance calculator with their published stack to confirm final W/S.
+; Approximate result: W = 0.15 mm, S = 0.15 mm → Zdiff ≈ 90 Ω
+
+RULE  USB_DiffPair
+  Scope:  Net USB_DP + Net USB_DM
+  Width:  0.15 mm  (6 mil)
+  Gap:    0.15 mm  (6 mil)   ; = S (edge-to-edge spacing)
+  Layer:  L1
+  Max uncoupled length: 0 mm  (must be fully coupled end-to-end)
+  Comment: 90 Ω differential. Confirm W/S with Aisler before ordering.
+
+
+; -----------------------------------------------------------------------------
+; 5. LENGTH MATCHING
+; -----------------------------------------------------------------------------
+
+RULE  DCMI_LengthMatch
+  Scope:  Net Class DCMI
+  Tolerance: ±5 mm
+  Layer:  L1 or L4
+  Comment: DCMI max pixel clock = 48 MHz. Propagation delay tolerance = 5 mm ≈ 34 ps.
+           OV5640 PCLK setup/hold is generous; ±5 mm is sufficient.
+
+RULE  ULPI_LengthMatch
+  Scope:  Net Class ULPI
+  Tolerance: ±5 mm
+  Layer:  L1
+  Comment: ULPI clock = 60 MHz. Tighter matching not required for 480 Mbps ULPI.
+
+RULE  USB_DiffPair_LengthMatch
+  Scope:  Net USB_DP relative to Net USB_DM
+  Tolerance: ±0.25 mm
+  Comment: Intra-pair skew must be < 10 ps. 0.25 mm = 1.7 ps. Sufficient.
+
+
+; -----------------------------------------------------------------------------
+; 6. SILK TO PAD CLEARANCE
+; -----------------------------------------------------------------------------
+
+RULE  SilkToPad
+  Min:    0.10 mm  (4 mil)
+  Comment: Prevents silkscreen ink over soldermask opening; IPC requirement.
+
+RULE  SilkToBoard
+  Min:    0.30 mm  (12 mil)
+  Comment: Clearance from silkscreen to board edge.
+
+
+; -----------------------------------------------------------------------------
+; 7. SOLDER MASK EXPANSION
+; -----------------------------------------------------------------------------
+
+RULE  SolderMaskExpansion_SMD
+  Scope:  All SMD pads
+  Value:  0.05 mm  (2 mil) per side
+  Comment: IPC-7351B nominal. Aisler default is 0.075 mm — set to match IPC nominal.
+
+RULE  SolderMaskExpansion_Via
+  Scope:  All vias (except thermal vias on U3 EP top side)
+  Value:  Tented (0 expansion, mask closed)
+  Comment: Tent all non-test vias to prevent solder wicking.
+
+RULE  SolderMaskExpansion_TestPoint
+  Scope:  Designated test point pads (TP1–TP8)
+  Value:  0 mm (mask open, pad exposed)
+
+
+; -----------------------------------------------------------------------------
+; 8. POLYGON CONNECT STYLE
+; -----------------------------------------------------------------------------
+
+RULE  GND_PolygonConnect
+  Scope:  GND pour, All components
+  Style:  Direct (solid)
+  Comment: Solid GND plane on L2. Thermal reliefs only for through-hole parts.
+
+RULE  Signal_PolygonConnect
+  Scope:  VCC_3V3 / VCC_2V8 / VCC_1V5 island pours on L3
+  Style:  Relief (4 spokes, spoke width 0.4 mm, air gap 0.3 mm)
+  Comment: Thermal relief for hand-soldered components only.
+
+RULE  SensorArea_PolygonConnect
+  Scope:  Nets AGND within 5 mm of U1
+  Style:  Direct (solid)
+  Comment: Analogue ground under sensor must be continuous — no thermal relief.
+
+
+; -----------------------------------------------------------------------------
+; 9. BOARD OUTLINE / MECHANICAL
+; -----------------------------------------------------------------------------
+
+RULE  BoardOutlineClearance
+  Min:    0.30 mm  (12 mil)
+  Comment: All copper, pads, vias must be ≥ 0.3 mm from board edge.
+
+RULE  MinDrillSize
+  Min:    0.30 mm  (12 mil)
+  Comment: Aisler minimum drill. Do not use smaller.
+
+RULE  MinAnnularRing
+  Min:    0.125 mm (5 mil)
+  Comment: IPC-A-600 Class 2.
+
+
+; -----------------------------------------------------------------------------
+; 10. TEST POINTS (recommended placement)
+; -----------------------------------------------------------------------------
+
+; TP1   VCC_3V3      — 1.0 mm SMD pad
+; TP2   VCC_2V8      — 1.0 mm SMD pad
+; TP3   VCC_1V5      — 1.0 mm SMD pad
+; TP4   5V_VBUS      — 1.0 mm SMD pad
+; TP5   GND          — 1.0 mm SMD pad
+; TP6   CAM_PWDN     — 1.0 mm SMD pad
+; TP7   CAM_RESET    — 1.0 mm SMD pad
+; TP8   XCLK_3V      — 1.0 mm SMD pad (verify 24 MHz on scope)
