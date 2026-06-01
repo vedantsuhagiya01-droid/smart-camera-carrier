@@ -80,12 +80,9 @@ jobs:
         run: |
           kicad-cli sch erc \
             --output erc_report.txt \
-            --exit-code-violations \
-            SCH_TOP.kicad_sch || {
-              echo "ERC violations found (see erc_report.txt)"
-              cat erc_report.txt
-            }
-          echo "ERC run complete"
+            SCH_TOP.kicad_sch || true
+          echo "ERC complete — violations are warnings only (schematic in progress)"
+          test -f erc_report.txt && cat erc_report.txt || echo "No ERC report generated"
 
       - name: Export schematic to PDF
         run: |
