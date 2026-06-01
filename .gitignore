@@ -1,12 +1,10 @@
-# Altium Designer project files (binary — not version-controlled)
-*.PrjPcb
-*.SchDoc
+# Altium Designer — .PrjPcb and .SchDoc are VERSION CONTROLLED (text/binary tracked)
+# Binary PCB layout, libraries and cache are excluded
 *.PcbDoc
 *.PcbLib
 *.SchLib
 *.IntLib
 *.LibPkg
-*.OutJob
 *.Drc
 *.ERC
 __Previews/
