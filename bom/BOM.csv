@@ -1,0 +1,21 @@
+Ref,Qty,Value,Part,MPN,Package,Manufacturer,Mouser PN,Unit Price (EUR),Notes
+U1,1,OV5640 5MP Image Sensor,Image Sensor,OV5640 CSP,CSP 4.224x4.224mm 0.5p,OmniVision,LCSC C518045,6.00,Source from LCSC. Requires reflow oven. Prototype: use ArduCam B0268 via FPC instead.
+U2,1,STM32H743VIT6,ARM Cortex-M7 MCU,STM32H743VIT6,LQFP-100 14x14mm 0.5p,STMicroelectronics,511-STM32H743VIT6,13.00,480MHz. DCMI + USB OTG HS. Alt: STM32H723VGT6 (EUR9).
+U3,1,USB3300-EZK-TR,USB 2.0 HS PHY ULPI,USB3300-EZK-TR,QFN-32 5x5mm 0.5p,Microchip,579-USB3300-EZK-TR,4.00,DNP if using internal FS PHY fallback.
+U4,1,TPS563201DDCR,3.3V 3A Sync Buck,TPS563201DDCR,SOT-23-6,Texas Instruments,595-TPS563201DDCR,1.20,Vin 4.5-17V. External inductor + 2x Cout required.
+U5,1,AP2112K-2.8TRG1,2.8V 600mA LDO,AP2112K-2.8TRG1,SOT-25,Diodes Inc.,621-AP2112K-2.8TRG1,0.35,Powers OV5640 AVDD + DOVDD via ferrite bead split.
+U6,1,TLV70015DCKR,1.5V 200mA LDO,TLV70015DCKR,SOT-23-5,Texas Instruments,595-TLV70015DCKR,0.50,Powers OV5640 DVDD. Enable tied high.
+U7,1,SN74LVC1T45DBVR,XCLK Level Shift 3.3V to 2.8V,SN74LVC1T45DBVR,SOT-23-5,Texas Instruments,595-SN74LVC1T45DBVR,0.35,One-directional. MCU -> sensor.
+U8,1,PCA9306DCTR,I2C/SCCB Level Shift 3.3V to 2.8V,PCA9306DCTR,SSOP-8,Texas Instruments,595-PCA9306DCTR,0.60,Bidirectional. For SCCB SDA + SCL lines.
+D1,1,PRTR5V0U2X,USB ESD Protection,PRTR5V0U2X,SOT-363,Nexperia,771-PRTR5V0U2X,0.25,5V clamp on D+/D-. Upstream of USB3300.
+J1,1,USB4085-GF-A,USB-C 2.0 Receptacle,USB4085-GF-A,USB-C SMD,GCT,640-USB4085-GF-A,0.50,Handles VBUS + D+/D-. No PD controller (bus-powered only).
+J2,1,FTSH-105-01-L-DV-K,10-pin SWD Header,FTSH-105-01-L-DV-K,1.27mm 2x5 SMD,Samtec,200-FTSH10501LDVK,3.50,Cortex Debug 10-pin SWD/JTAG.
+J3,1,20-pin Expansion Header,20-pin Expansion (I2C/SPI/UART/GPIO),Generic 2x10 2.54mm,,Generic,,0.40,Pitch 2.54mm. I2C/SPI/UART/GPIO breakout.
+J4,1,FH12A-24S-0.5SH(55),24-pin FPC ZIF for OV5640 Module,FH12A-24S-0.5SH(55),FPC 0.5mm 24p,Hirose,798-FH12A24S0.5SH55,1.20,Optional ArduCam OV5640 module connector.
+Y1,1,NX3225SA-8MHZ-STD-CRA-3,8 MHz Crystal,NX3225SA-8MHz,3225 SMD,NDK,,0.60,MCU HSE. 18pF load. CL=9pF matched caps required.
+LED1-4,4,White LED,White LED for illumination ring,Generic 0603 white LED,,Generic,,0.10,4x arranged as ring around M12 lens. VBUS driven via MOSFET.
+Q1-4,4,BSS138,N-Channel MOSFET LED driver,BSS138,SOT-23,Nexperia,771-BSS138,0.15,Gate driven from MCU GPIO (3.3V). Drain to LED cathode.
+L1,1,XAL4030-222MEB,2.2 uH 3A Power Inductor,XAL4030-222MEB,4.0x4.0mm,Coilcraft,994-XAL4030222MEB,0.80,Buck converter output inductor for U4.
+C_bulk,6,10 uF / 10V X5R 0805,Bulk bypass capacitor,GRM21BR61A106KE18L,0805,Murata,,0.15,Power rail bulk decoupling.
+C_bypass,20,100 nF / 10V X7R 0402,Bypass capacitor,GCM155R71C104KA55D,0402,Murata,,0.04,IC supply pin bypass.
+R_div,4,Various (see schematic_plan.md),Resistor divider,Various,0402,Generic,,0.02,Buck feedback + pull-ups.

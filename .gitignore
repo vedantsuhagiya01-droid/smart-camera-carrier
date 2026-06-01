@@ -55,3 +55,17 @@ build/
 *.hex
 *.bin
 *.map
+
+# KiCad generated outputs
+*.bak
+*.kicad_prl
+*-backups/
+fp-info-cache
+*.net
+*-cache.lib
+*.000
+
+# CI outputs
+erc_report.txt
+schematic_export.pdf
+node_modules/
