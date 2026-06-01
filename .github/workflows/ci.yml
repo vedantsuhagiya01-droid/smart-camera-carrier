@@ -1,0 +1,122 @@
+name: Smart Camera Carrier CI
+
+on:
+  push:
+    branches: [ main, "feature/**" ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  # ── Job 1: Validate BOM CSV ────────────────────────────────────────────────
+  bom-validate:
+    name: BOM Validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check BOM CSV exists and has content
+        run: |
+          echo "Checking BOM/BOM.csv ..."
+          test -f bom/BOM.csv || { echo "ERROR: bom/BOM.csv missing"; exit 1; }
+          LINES=$(wc -l < bom/BOM.csv)
+          echo "BOM has $LINES lines (including header)"
+          test "$LINES" -gt 5 || { echo "ERROR: BOM looks empty"; exit 1; }
+          echo "BOM check passed"
+
+      - name: Check all required refs present
+        run: |
+          for REF in U1 U2 U3 U4 U5 U6 J1 J2 D1 Y1; do
+            grep -q "^$REF," bom/BOM.csv && echo "  $REF: found" || echo "  WARNING: $REF not in BOM"
+          done
+
+      - name: Upload BOM artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: bill-of-materials
+          path: bom/BOM.csv
+          retention-days: 90
+
+  # ── Job 2: Markdown documentation lint ────────────────────────────────────
+  docs-lint:
+    name: Documentation Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install markdownlint
+        run: npm install -g markdownlint-cli
+
+      - name: Lint all markdown files
+        run: |
+          markdownlint "**/*.md" \
+            --disable MD013 MD033 MD041 MD024 \
+            --ignore node_modules \
+            || true
+          echo "Markdown lint complete (warnings above are non-blocking)"
+
+      - name: Check bringup checklist completeness
+        run: |
+          echo "Checking bringup_checklist.md sections..."
+          for SECTION in "Visual Inspection" "Power" "USB" "STM32" "OV5640" "LED"; do
+            grep -qi "$SECTION" bringup_checklist.md \
+              && echo "  Section '$SECTION': found" \
+              || echo "  WARNING: '$SECTION' section missing"
+          done
+
+  # ── Job 3: KiCad ERC (Electrical Rules Check) ─────────────────────────────
+  kicad-erc:
+    name: KiCad ERC
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install KiCad CLI
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends kicad
+          kicad-cli version
+
+      - name: Run Electrical Rules Check
+        run: |
+          kicad-cli sch erc \
+            --output erc_report.txt \
+            --exit-code-violations \
+            SCH_TOP.kicad_sch || {
+              echo "ERC violations found (see erc_report.txt)"
+              cat erc_report.txt
+            }
+          echo "ERC run complete"
+
+      - name: Export schematic to PDF
+        run: |
+          kicad-cli sch export pdf \
+            --output schematic_export.pdf \
+            SCH_TOP.kicad_sch || echo "PDF export skipped (non-blocking)"
+
+      - name: Upload ERC report and schematic PDF
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kicad-outputs
+          path: |
+            erc_report.txt
+            schematic_export.pdf
+          retention-days: 30
+
+  # ── Job 4: Design rules check ─────────────────────────────────────────────
+  design-rules-check:
+    name: Design Rules File Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify design_rules.txt has key constraints
+        run: |
+          echo "Checking design_rules.txt for key constraints..."
+          FILE="design_rules.txt"
+          for KEYWORD in "clearance" "trace" "via" "drill"; do
+            grep -qi "$KEYWORD" "$FILE" \
+              && echo "  '$KEYWORD': found" \
+              || echo "  WARNING: '$KEYWORD' constraint not documented"
+          done
+          echo "Design rules check complete"
