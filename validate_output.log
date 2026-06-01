@@ -1,0 +1,63 @@
+
+[1] Checking smart_camera_carrier.PrjPcb ...
+  OK:    DocumentType=SCH
+  OK:    DocumentType=PCB
+  OK:    OutputType=BOM
+  OK:    OutputType=Gerber
+  OK:    OutputType=NCDrill
+  OK:    Sheet referenced: SCH_TOP.SchDoc
+  OK:    Sheet referenced: SCH_MCU.SchDoc
+  OK:    Sheet referenced: SCH_POWER.SchDoc
+  OK:    Sheet referenced: SCH_USB.SchDoc
+  OK:    Sheet referenced: SCH_SENSOR.SchDoc
+
+[2] Checking bom/BOM.csv ...
+  OK:    BOM has 20 components
+  OK:    BOM ref present: U1
+  OK:    BOM ref present: U2
+  OK:    BOM ref present: U3
+  OK:    BOM ref present: U4
+  OK:    BOM ref present: U5
+  OK:    BOM ref present: U6
+  OK:    BOM ref present: J1
+  OK:    BOM ref present: J2
+  OK:    BOM ref present: D1
+  OK:    BOM ref present: Y1
+
+[3] Checking required Altium scripts ...
+  OK:    BOM export: scripts/bom_export.pas
+  OK:    DRC/ERC check: scripts/drc_erc_check.pas
+  OK:    Gerber export: scripts/gerber_export.pas
+  OK:    Master script: scripts/altium_script.pas
+  OK:    Schematic creation: scripts/create_schematic.pas
+
+[4] Checking design_rules.txt ...
+  OK:    Rule keyword present: clearance
+  OK:    Rule keyword present: trace
+  OK:    Rule keyword present: via
+  OK:    Rule keyword present: drill
+  OK:    Rule keyword present: impedance
+  OK:    Rule keyword present: layer
+
+[5] Checking bringup_checklist.md sections ...
+  OK:    Checklist section: 'visual inspection'
+  OK:    Checklist section: 'power'
+  OK:    Checklist section: 'usb'
+  OK:    Checklist section: 'stm32'
+  OK:    Checklist section: 'ov5640'
+  OK:    Checklist section: 'led'
+
+[6] Checking fabrication notes in routing_plan.md ...
+  OK:    routing_plan.md mentions: layer
+  OK:    routing_plan.md mentions: impedance
+
+============================================================
+WARNINGS : 2
+ERRORS   : 0
+
+Warnings:
+  WARN:  routing_plan.md missing: gerber
+  WARN:  routing_plan.md missing: stackup
+
+  VALIDATION PASSED
+============================================================
