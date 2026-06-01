@@ -1,0 +1,67 @@
+[Design]
+Description=Smart Camera Carrier Board - OV5640 + STM32H743VIT6 + USB2.0 HS
+[Parameters]
+Parameter0=|Name=ProjectRevision|Value=1.0
+Parameter1=|Name=ProjectTitle|Value=Smart Camera Carrier
+Parameter2=|Name=Author|Value=Vedant Suhagiya
+Parameter3=|Name=CompanyName|Value=
+Parameter4=|Name=BoardSize|Value=50x50mm 4-layer
+Parameter5=|Name=MCU|Value=STM32H743VIT6
+Parameter6=|Name=Sensor|Value=OV5640
+Parameter7=|Name=USB|Value=USB2.0 HS via USB3300 ULPI
+[OutputProject0]
+OutputType=Netlist
+OutputFilename=Project Outputs\Netlist\smart_camera_carrier.NET
+SaveDesignBeforeOutput=True
+[OutputProject1]
+OutputType=BOM
+OutputFilename=Project Outputs\BOM\smart_camera_carrier_BOM.csv
+SaveDesignBeforeOutput=True
+[OutputProject2]
+OutputType=Gerber
+OutputFilename=Project Outputs\Gerber\
+SaveDesignBeforeOutput=True
+[OutputProject3]
+OutputType=NCDrill
+OutputFilename=Project Outputs\NC Drill\
+SaveDesignBeforeOutput=True
+[OutputProject4]
+OutputType=PCBPrint
+OutputFilename=Project Outputs\PCB Prints\smart_camera_carrier.pdf
+SaveDesignBeforeOutput=True
+[OutputProject5]
+OutputType=SchPrint
+OutputFilename=Project Outputs\Schematic Prints\smart_camera_carrier_SCH.pdf
+SaveDesignBeforeOutput=True
+[Document1]
+DocumentType=SCH
+DocumentPath=SCH_TOP.SchDoc
+[Document2]
+DocumentType=SCH
+DocumentPath=SCH_MCU.SchDoc
+[Document3]
+DocumentType=SCH
+DocumentPath=SCH_POWER.SchDoc
+[Document4]
+DocumentType=SCH
+DocumentPath=SCH_USB.SchDoc
+[Document5]
+DocumentType=SCH
+DocumentPath=SCH_SENSOR.SchDoc
+[Document6]
+DocumentType=PCB
+DocumentPath=smart_camera_carrier.PcbDoc
+[DRCOption]
+RunDRC=True
+ShortCircuitCheck=True
+UnConnectedPinCheck=True
+UnConnectedNetCheck=True
+NetAntennaCheck=True
+SilkToSolderMaskCheck=True
+[ERCOption]
+RunERC=True
+CheckBusLabelConflict=True
+CheckDuplicateRefDes=True
+CheckMissingPinConnections=True
+CheckOffPageConnections=True
+CheckSuppressedWarnings=False
